@@ -7,6 +7,7 @@ vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
 vim.opt.tabstop = 4
+vim.opt.shortmess:append("I")
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -35,7 +36,22 @@ require("lazy").setup({
                 vim.cmd.colorscheme('monokai-pro')
             end,
         },
+        {
+            "gelguy/wilder.nvim",
+            config = function()
+                local wilder = require("wilder")
+                wilder.setup({ modes = { ":", "/", "?" } })
+
+                wilder.set_option("renderer", wilder.popupmenu_renderer({
+                    highlighter = wilder.basic_highlighter(),
+                    pumblend = 0,
+                }))
+            end,
     },
+},
     install = { colorscheme = { "habamax" } },
-    checker = { enabled = true },
+    checker = { 
+        enabled = true, 
+        notify = false,
+    },
 })
